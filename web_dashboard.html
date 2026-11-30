@@ -13,10 +13,10 @@
       --bg-card: #ffffff;
       --bg-card-subtle: #f1f5f9;
       --border-light: #e2e8f0;
-      --border-focus: #3b82f6;
+      --border-focus: #2563eb;
       --text-main: #0f172a;
+      --text-sub: #334155;
       --text-muted: #64748b;
-      --text-sub: #475569;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
@@ -26,34 +26,41 @@
       --accent-amber-soft: #fffbeb;
       --accent-purple: #8b5cf6;
       --accent-purple-soft: #f5f3ff;
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
-      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.02);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-base);
       color: var(--text-main);
       line-height: 1.5;
+      overflow-x: hidden;
+      width: 100%;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Navigation Header */
+    /* Top Sticky Navigation Header */
     header {
       background: #ffffff;
       border-bottom: 1px solid var(--border-light);
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 100;
+      width: 100%;
       box-shadow: var(--shadow-sm);
     }
     .header-content {
-      max-width: 1440px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 14px 28px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -63,43 +70,43 @@
     .brand-section {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .brand-icon {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       background: linear-gradient(135deg, #2563eb, #3b82f6);
-      border-radius: 12px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
-      font-size: 22px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      font-size: 20px;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
     }
     .brand-title h1 {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: #0f172a;
       letter-spacing: -0.3px;
     }
     .brand-title p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 500;
     }
     .user-pill {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: var(--bg-base);
+      gap: 10px;
+      background: #f8fafc;
       border: 1px solid var(--border-light);
       padding: 6px 14px;
       border-radius: 9999px;
     }
     .avatar {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       background: linear-gradient(135deg, #10b981, #059669);
       color: white;
       border-radius: 50%;
@@ -107,10 +114,10 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
     }
     .user-info {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-align: left;
     }
     .user-info strong {
@@ -119,105 +126,93 @@
     }
     .user-info span {
       color: var(--text-muted);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
 
-    /* Main Container Grid */
+    /* Main Container */
     .container {
-      max-width: 1440px;
-      margin: 28px auto;
-      padding: 0 28px;
+      max-width: 1360px;
+      margin: 20px auto 40px auto;
+      padding: 0 24px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    /* Top Horizontal Control Ribbon */
+    .control-ribbon {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 28px;
+      grid-template-columns: 1.4fr 0.9fr 1.3fr 1fr 1.3fr;
+      gap: 16px;
+      align-items: end;
     }
     @media (max-width: 1100px) {
-      .container { grid-template-columns: 1fr; }
+      .control-ribbon {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 650px) {
+      .control-ribbon {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Cards & Panels */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
-      margin-bottom: 24px;
-    }
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-light);
-      padding-bottom: 12px;
-    }
-    .card-title .tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 9999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(37, 99, 235, 0.15);
-    }
-
-    /* Form Controls */
     .form-group {
-      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-sub);
-      margin-bottom: 6px;
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    select, input[type="number"], input[type="text"] {
+    select, input[type="number"] {
       width: 100%;
       background: #ffffff;
       border: 1px solid var(--border-light);
       color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 500;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
       font-family: inherit;
       outline: none;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
     select:focus, input:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
-    /* Custom Checkbox Toggle */
     .toggle-group {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      background: var(--bg-card-subtle);
-      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--bg-base);
+      border-radius: 9px;
       border: 1px solid var(--border-light);
-      margin-bottom: 20px;
+      height: 40px;
+      box-sizing: border-box;
     }
     .toggle-group span {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: var(--text-sub);
     }
     .switch {
       position: relative;
       display: inline-block;
-      width: 44px;
-      height: 24px;
+      width: 38px;
+      height: 20px;
     }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
@@ -225,186 +220,246 @@
       cursor: pointer;
       top: 0; left: 0; right: 0; bottom: 0;
       background-color: #cbd5e1;
-      transition: .3s;
-      border-radius: 24px;
+      transition: .25s;
+      border-radius: 20px;
     }
     .slider:before {
       position: absolute;
       content: "";
-      height: 18px;
-      width: 18px;
+      height: 14px;
+      width: 14px;
       left: 3px;
       bottom: 3px;
       background-color: white;
-      transition: .3s;
+      transition: .25s;
       border-radius: 50%;
       box-shadow: var(--shadow-sm);
     }
     input:checked + .slider { background-color: var(--primary); }
-    input:checked + .slider:before { transform: translateX(20px); }
+    input:checked + .slider:before { transform: translateX(18px); }
 
-    /* Action Button */
     .btn-primary {
       width: 100%;
+      height: 40px;
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: white;
       border: none;
-      padding: 14px 20px;
-      border-radius: 12px;
-      font-size: 0.95rem;
+      padding: 0 18px;
+      border-radius: 9px;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
     }
     .btn-primary:hover {
       background: linear-gradient(135deg, #1d4ed8, #1e40af);
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 5px 14px rgba(37, 99, 235, 0.35);
     }
     .btn-primary:active { transform: translateY(0); }
 
-    /* KPI Stats Grid */
+    /* KPI Summary Cards Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
     }
+    @media (max-width: 950px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 550px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
     .kpi-card {
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 20px 22px;
+      border-radius: 14px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-sm);
-      position: relative;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--kpi-accent, #3b82f6);
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
     .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 6px 0 2px 0;
-      letter-spacing: -0.5px;
-    }
-    .kpi-subtext {
-      font-size: 0.8rem;
-      color: var(--text-sub);
+    .kpi-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+      margin: 2px 0 4px 0;
+    }
+    .kpi-subtext {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-weight: 500;
     }
 
-    /* Delivery Route Timeline Banner */
+    /* Universal Card Styling */
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 10px;
+    }
+    .card-title .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.15);
+    }
+
+    /* Delivery Sequence Timeline Banner */
     .route-timeline-card {
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 22px 24px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
     }
     .route-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .route-header strong {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #0f172a;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .route-chips-scroll {
+    .route-chips-wrap {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
+      margin-bottom: 12px;
     }
     .node-chip {
       background: #ffffff;
-      border: 1.5px solid var(--border-light);
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      border: 1px solid var(--border-light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #334155;
       display: flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
     .node-chip.hub {
-      background: var(--accent-amber-soft);
-      border-color: #f59e0b;
+      background: #fffbeb;
+      border-color: #fde68a;
       color: #b45309;
     }
     .arrow-icon {
       color: #94a3b8;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
     }
     .waypoint-path {
       background: var(--bg-card-subtle);
       border: 1px dashed var(--border-light);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-top: 14px;
-      font-size: 0.82rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       color: var(--text-sub);
       font-family: 'JetBrains Mono', monospace;
+      word-break: break-word;
     }
 
-    /* SVG Road Network Map */
+    /* Split Section: Map on Left, Manifest on Right */
+    .dashboard-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 1050px) {
+      .dashboard-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Interactive Map Box */
     .map-container {
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
     }
     #network-svg {
       width: 100%;
-      height: 420px;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+      height: 380px;
+      background: #fafcff;
+      border-radius: 10px;
+      border: 1px solid #eef2f6;
+      display: block;
     }
     .road-edge {
       stroke: #cbd5e1;
-      stroke-width: 2.5;
+      stroke-width: 2.2;
       stroke-linecap: round;
       transition: stroke 0.3s;
     }
     .road-edge.active-route {
       stroke: #2563eb;
-      stroke-width: 4.5;
+      stroke-width: 4;
       stroke-dasharray: 8;
       animation: dashMove 1.8s linear infinite;
     }
@@ -413,8 +468,8 @@
     }
     .map-node circle {
       stroke: #ffffff;
-      stroke-width: 3;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+      stroke-width: 2.5;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
       cursor: pointer;
       transition: transform 0.2s ease;
     }
@@ -430,7 +485,7 @@
       pointer-events: none;
     }
     .distance-tag {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       fill: #64748b;
       font-family: 'JetBrains Mono', monospace;
@@ -440,27 +495,28 @@
     .table-wrapper {
       background: #ffffff;
       border: 1px solid var(--border-light);
-      border-radius: 14px;
-      overflow: hidden;
+      border-radius: 10px;
+      overflow-x: auto;
       box-shadow: var(--shadow-sm);
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
+      text-align: left;
     }
     th, td {
-      padding: 12px 16px;
-      text-align: left;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
     }
     th {
       background: #f8fafc;
       color: #475569;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
     tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover { background-color: #f8fafc; }
@@ -468,67 +524,44 @@
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: 9999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .badge-loaded {
-      background: var(--accent-green-soft);
+      background: #ecfdf5;
       color: #047857;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.25);
     }
     .badge-deferred {
-      background: var(--accent-amber-soft);
+      background: #fffbeb;
       color: #b45309;
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.25);
     }
 
     /* DP Matrix Cells */
     .dp-cell {
       text-align: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       padding: 6px 8px;
     }
     .dp-cell.highlight {
-      background: #ecfdf5 !important;
-      color: #047857;
+      background: #dcfce7 !important;
+      color: #15803d;
       font-weight: 700;
       border-radius: 4px;
     }
 
-    /* Tabs */
-    .tab-nav {
-      display: flex;
-      gap: 8px;
-      border-bottom: 1px solid var(--border-light);
-      margin-bottom: 16px;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      border: none;
-      background: none;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: all 0.2s;
-    }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
     footer {
-      max-width: 1440px;
-      margin: 40px auto 30px auto;
-      padding: 20px 28px;
+      max-width: 1360px;
+      margin: 30px auto 20px auto;
+      padding: 18px 24px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       border-top: 1px solid var(--border-light);
     }
   </style>
@@ -557,131 +590,127 @@
 
 <div class="container">
 
-  <!-- Left Sidebar / Trip Parameters -->
-  <aside>
-    <div class="card">
-      <div class="card-title">
-        <span>Trip Configuration</span>
-        <span class="tag">Parameters</span>
-      </div>
-
-      <div class="form-group">
-        <label for="dataset-select">Select Evaluation Dataset</label>
-        <select id="dataset-select" onchange="loadSelectedDataset()">
-          <option value="unseen" selected>Unseen Evaluation (8 Parcels, 25 kg)</option>
-          <option value="small">Small Dataset (6 Parcels, 20 kg)</option>
-          <option value="medium">Medium Dataset (25 Parcels, 60 kg)</option>
-          <option value="large">Large Fleet Run (100 Parcels, 250 kg)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="capacity-input">Vehicle Max Payload (kg)</label>
-        <input type="number" id="capacity-input" value="25" min="5" max="500">
-      </div>
-
-      <div class="form-group">
-        <label for="sort-select">Sorting Strategy</label>
-        <select id="sort-select">
-          <option value="merge_sort">Merge Sort (Stable, O(N log N))</option>
-          <option value="quick_sort">Quick Sort (Median-3, O(N log N))</option>
-        </select>
-      </div>
-
-      <div class="toggle-group">
-        <span>2-Opt Route Refinement</span>
-        <label class="switch">
-          <input type="checkbox" id="opt-2opt" checked>
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <button class="btn-primary" onclick="runOptimization()">
-        <span>Run Optimization Engine</span>
-        <span>➔</span>
-      </button>
-
-      <div style="margin-top: 22px; padding: 14px; background: var(--bg-card-subtle); border-radius: 12px; font-size: 0.8rem; color: var(--text-sub);">
-        <strong style="color:#0f172a; display:block; margin-bottom:6px;">Integrated Pipeline:</strong>
-        &bull; Stable Deadline Prioritization<br>
-        &bull; 0/1 Knapsack Dynamic Programming<br>
-        &bull; Min-Heap Dijkstra Shortest Path<br>
-        &bull; Nearest-Neighbor TSP + 2-Opt
-      </div>
-    </div>
-  </aside>
-
-  <!-- Right Main Content -->
-  <main>
-
-    <!-- Top KPI Cards -->
-    <div class="kpi-grid">
-      <div class="kpi-card" style="--kpi-accent: #10b981;">
-        <div class="kpi-label">Payload Capacity Loaded</div>
-        <div class="kpi-value" id="stat-weight" style="color: #047857;">25 kg</div>
-        <div class="kpi-subtext" id="stat-util">100.0% of capacity utilized</div>
-      </div>
-
-      <div class="kpi-card" style="--kpi-accent: #2563eb;">
-        <div class="kpi-label">Total Delivered Utility</div>
-        <div class="kpi-value" id="stat-utility" style="color: #1d4ed8;">628 pts</div>
-        <div class="kpi-subtext">Mathematically optimal value</div>
-      </div>
-
-      <div class="kpi-card" style="--kpi-accent: #f59e0b;">
-        <div class="kpi-label">Total Route Distance</div>
-        <div class="kpi-value" id="stat-distance" style="color: #b45309;">41.30 km</div>
-        <div class="kpi-subtext" id="stat-stops">6 physical customer stops</div>
-      </div>
-
-      <div class="kpi-card" style="--kpi-accent: #8b5cf6;">
-        <div class="kpi-label">Engine Computation Time</div>
-        <div class="kpi-value" id="stat-runtime" style="color: #6d28d9;">0.45 ms</div>
-        <div class="kpi-subtext">Sub-millisecond real-time run</div>
-      </div>
+  <!-- Top Horizontal Control Ribbon -->
+  <div class="control-ribbon">
+    <div class="form-group">
+      <label for="dataset-select">Select Evaluation Dataset</label>
+      <select id="dataset-select" onchange="loadSelectedDataset()">
+        <option value="unseen" selected>Unseen Evaluation (8 Parcels, 25 kg)</option>
+        <option value="small">Small Dataset (6 Parcels, 20 kg)</option>
+        <option value="medium">Medium Fleet (25 Parcels, 60 kg)</option>
+        <option value="large">Large Fleet Run (100 Parcels, 250 kg)</option>
+      </select>
     </div>
 
-    <!-- Active Tour Timeline -->
-    <div class="route-timeline-card">
-      <div class="route-header">
-        <strong><span>📍</span> Ordered Delivery Sequence (Dijkstra + TSP)</strong>
-        <span style="font-size:0.8rem; color:var(--text-muted);">Starts & Ends at Central Hub</span>
-      </div>
-      <div class="route-chips-scroll" id="route-steps-container"></div>
-      <div class="waypoint-path" id="turn-by-turn-text"></div>
+    <div class="form-group">
+      <label for="capacity-input">Max Payload (kg)</label>
+      <input type="number" id="capacity-input" value="25" min="5" max="500">
     </div>
+
+    <div class="form-group">
+      <label for="sort-select">Sorting Algorithm</label>
+      <select id="sort-select">
+        <option value="merge_sort">Merge Sort (Stable, O(N log N))</option>
+        <option value="quick_sort">Quick Sort (Median-3, O(N log N))</option>
+      </select>
+    </div>
+
+    <div class="toggle-group">
+      <span>2-Opt Route</span>
+      <label class="switch">
+        <input type="checkbox" id="opt-2opt" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button class="btn-primary" onclick="runOptimization()">
+      <span>Run Optimization</span>
+      <span>➔</span>
+    </button>
+  </div>
+
+  <!-- KPI Cards Grid -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-label">Payload Loaded</span>
+        <div class="kpi-icon-badge" style="background: #ecfdf5; color: #059669;">⚖️</div>
+      </div>
+      <div class="kpi-value" id="stat-weight" style="color: #047857;">25 kg</div>
+      <div class="kpi-subtext" id="stat-util">100.0% of capacity utilized</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-label">Delivered Utility</span>
+        <div class="kpi-icon-badge" style="background: #eff6ff; color: #2563eb;">🏆</div>
+      </div>
+      <div class="kpi-value" id="stat-utility" style="color: #1d4ed8;">628 pts</div>
+      <div class="kpi-subtext">0/1 Knapsack optimal maximum</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-label">Tour Distance</span>
+        <div class="kpi-icon-badge" style="background: #fffbeb; color: #d97706;">🛣️</div>
+      </div>
+      <div class="kpi-value" id="stat-distance" style="color: #b45309;">41.30 km</div>
+      <div class="kpi-subtext" id="stat-stops">6 physical customer stops</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-header">
+        <span class="kpi-label">Execution Time</span>
+        <div class="kpi-icon-badge" style="background: #f5f3ff; color: #7c3aed;">⚡</div>
+      </div>
+      <div class="kpi-value" id="stat-runtime" style="color: #6d28d9;">0.45 ms</div>
+      <div class="kpi-subtext">Sub-millisecond pipeline run</div>
+    </div>
+  </div>
+
+  <!-- Active Tour Timeline Banner -->
+  <div class="route-timeline-card">
+    <div class="route-header">
+      <strong><span>📍</span> Ordered Delivery Sequence (Dijkstra + Nearest-Neighbor TSP + 2-Opt)</strong>
+      <span style="font-size:0.78rem; color:var(--text-muted);">Origin: Central Depot (Sohna Rd Hub)</span>
+    </div>
+    <div class="route-chips-wrap" id="route-steps-container"></div>
+    <div class="waypoint-path" id="turn-by-turn-text"></div>
+  </div>
+
+  <!-- Split View: Map on Left, Manifest Table on Right -->
+  <div class="dashboard-split">
 
     <!-- Interactive Road Network Map -->
     <div class="map-container">
-      <div class="card-title" style="margin-bottom:14px;">
-        <span>Gurugram Road Network & Active Delivery Tour</span>
+      <div class="card-title">
+        <span>Gurugram Road Network & Active Tour</span>
         <span class="tag">Visual Graph Model</span>
       </div>
-      <svg id="network-svg"></svg>
-      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-top:12px; padding:0 6px;">
-        <span><strong style="color:#b45309;">🟡 Hub:</strong> Central Logistics Depot &nbsp;|&nbsp; <strong style="color:#047857;">🟢 Active Stop:</strong> Loaded Parcel Destination &nbsp;|&nbsp; <strong style="color:#64748b;">⚪ Road Node:</strong> Highway Transit Node</span>
-        <span>Blue dashed line shows active vehicle navigation loop</span>
+      <svg id="network-svg" viewBox="100 20 420 350" preserveAspectRatio="xMidYMid meet"></svg>
+      <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-top:12px; flex-wrap:wrap; gap:8px;">
+        <span><strong style="color:#b45309;">🟡 Hub:</strong> Central Depot &nbsp;|&nbsp; <strong style="color:#047857;">🟢 Active Stop:</strong> Customer Delivery &nbsp;|&nbsp; <strong style="color:#64748b;">⚪ Node:</strong> Road Junction</span>
+        <span>Blue dashed line indicates active vehicle tour</span>
       </div>
     </div>
 
     <!-- Loaded & Deferred Manifest -->
-    <div class="card">
+    <div class="card" style="margin-bottom:0;">
       <div class="card-title">
-        <span>Package Manifest & Prioritization</span>
+        <span>Package Manifest & Selection</span>
         <span class="tag" id="manifest-count-tag">8 Parcels</span>
       </div>
-      <div class="table-wrapper">
+      <div class="table-wrapper" style="max-height: 380px; overflow-y: auto;">
         <table id="parcels-table">
           <thead>
             <tr>
               <th>Status</th>
-              <th>Tracking ID</th>
-              <th>Customer Name</th>
-              <th>Destination</th>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Dest</th>
               <th>Weight</th>
               <th>Deadline</th>
-              <th>Priority</th>
-              <th>Utility Score</th>
+              <th>Value</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -689,26 +718,26 @@
       </div>
     </div>
 
-    <!-- 2D DP Matrix Evidence -->
-    <div class="card" id="dp-table-panel">
-      <div class="card-title">
-        <span>0/1 Knapsack Dynamic Programming 2D Table Matrix</span>
-        <span class="tag">Optimal State Reconstruction</span>
-      </div>
-      <div class="table-wrapper" style="max-height: 340px; overflow: auto;">
-        <table id="dp-matrix-table"></table>
-      </div>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:10px;">
-        Green highlighted cells denote the exact optimal decisions backtracked from <code>DP[N][W]</code> to construct the loaded manifest.
-      </p>
-    </div>
+  </div>
 
-  </main>
+  <!-- 2D DP Matrix Evidence -->
+  <div class="card" id="dp-table-panel">
+    <div class="card-title">
+      <span>0/1 Knapsack Dynamic Programming 2D Table Matrix</span>
+      <span class="tag">State Reconstruction</span>
+    </div>
+    <div class="table-wrapper" style="max-height: 320px; overflow: auto;">
+      <table id="dp-matrix-table"></table>
+    </div>
+    <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">
+      Green highlighted cells denote the exact optimal decisions backtracked from <code>DP[N][W]</code> to construct the loaded vehicle manifest.
+    </p>
+  </div>
 
 </div>
 
 <footer>
-  <p>&copy; 2026 K.R. Mangalam University &bull; School of Engineering and Technology</p>
+  <p>&copy; 2026 K.R. Mangalam University &bull; Department of Computer Science and Engineering</p>
   <p>Design & Analysis of Algorithms (ETCCDA302) &bull; Student: Shivam Kumar Roy &bull; Guided by Dr. Shweta Agarwal</p>
 </footer>
 
@@ -949,102 +978,139 @@ function nearestNeighborTSP(stops) {
         nextNode = n;
       }
     }
-    route.push(nextNode);
-    unvisited.delete(nextNode);
-    totalDist += minDist;
-    curr = nextNode;
+    if (nextNode) {
+      totalDist += distMatrix[curr][nextNode];
+      route.push(nextNode);
+      unvisited.delete(nextNode);
+      curr = nextNode;
+    } else {
+      break;
+    }
   }
   totalDist += distMatrix[curr]["Hub"];
   route.push("Hub");
 
-  // 2-Opt Optimization
-  if (route.length > 4) {
-    let improved = true;
-    while (improved) {
-      improved = false;
-      for (let i = 1; i < route.length - 2; i++) {
-        for (let j = i + 1; j < route.length - 1; j++) {
-          const oldD = distMatrix[route[i - 1]][route[i]] + distMatrix[route[j]][route[j + 1]];
-          const newD = distMatrix[route[i - 1]][route[j]] + distMatrix[route[i]][route[j + 1]];
-          if (newD < oldD - 0.001) {
-            route = route.slice(0, i).concat(route.slice(i, j + 1).reverse()).concat(route.slice(j + 1));
-            totalDist += (newD - oldD);
-            improved = true;
-            break;
-          }
+  return { route, totalDist, distMatrix, pathMatrix };
+}
+
+function twoOptOptimize(route, distMatrix) {
+  let bestRoute = [...route];
+  let improved = true;
+
+  function calculateDistance(r) {
+    let d = 0;
+    for (let i = 0; i < r.length - 1; i++) {
+      d += distMatrix[r[i]][r[i + 1]];
+    }
+    return d;
+  }
+
+  let bestDist = calculateDistance(bestRoute);
+
+  while (improved) {
+    improved = false;
+    for (let i = 1; i < bestRoute.length - 2; i++) {
+      for (let k = i + 1; k < bestRoute.length - 1; k++) {
+        const newRoute = bestRoute.slice(0, i)
+          .concat(bestRoute.slice(i, k + 1).reverse())
+          .concat(bestRoute.slice(k + 1));
+        const newDist = calculateDistance(newRoute);
+        if (newDist < bestDist - 0.001) {
+          bestRoute = newRoute;
+          bestDist = newDist;
+          improved = true;
+          break;
         }
-        if (improved) break;
       }
+      if (improved) break;
     }
   }
-
-  let turnByTurn = [];
-  for (let i = 0; i < route.length - 1; i++) {
-    const leg = pathMatrix[route[i]][route[i + 1]];
-    if (i === 0) turnByTurn.push(...leg);
-    else turnByTurn.push(...leg.slice(1));
-  }
-
-  return { route, totalDist: Math.round(totalDist * 100) / 100, turnByTurn, distMatrix };
+  return { route: bestRoute, totalDist: bestDist };
 }
 
 // =============================================================================
-// CONTROLLER
+// UI CONTROLLER & RENDERING
 // =============================================================================
 
 function loadSelectedDataset() {
-  const type = document.getElementById("dataset-select").value;
-  const ds = DATASETS[type];
+  const dsKey = document.getElementById("dataset-select").value;
+  const ds = DATASETS[dsKey];
   document.getElementById("capacity-input").value = ds.capacity;
   runOptimization();
 }
 
 function runOptimization() {
-  const type = document.getElementById("dataset-select").value;
-  const capacity = parseInt(document.getElementById("capacity-input").value) || 20;
-  const rawParcels = DATASETS[type].parcels;
-
   const t0 = performance.now();
+  const dsKey = document.getElementById("dataset-select").value;
+  const capacity = parseInt(document.getElementById("capacity-input").value, 10);
+  const use2Opt = document.getElementById("opt-2opt").checked;
+  const rawParcels = DATASETS[dsKey].parcels;
 
+  // 1. Sort
   const sorted = mergeSort([...rawParcels]);
+
+  // 2. 0/1 Knapsack
   const { selected, deferred, dpTable, maxValue } = knapsack01(sorted, capacity);
 
-  const activeStops = [...new Set(selected.map(p => p.dest))];
-  const { route, totalDist, turnByTurn } = nearestNeighborTSP(activeStops);
+  // 3. Routing
+  const activeStops = Array.from(new Set(selected.map(p => p.dest)));
+  let tspResult = nearestNeighborTSP(activeStops);
+  let finalRoute = tspResult.route;
+  let finalDist = tspResult.totalDist;
+
+  if (use2Opt && activeStops.length >= 3) {
+    const optRes = twoOptOptimize(finalRoute, tspResult.distMatrix);
+    finalRoute = optRes.route;
+    finalDist = optRes.totalDist;
+  }
+
+  // Waypoints Turn-by-turn
+  let fullTurnByTurn = [];
+  for (let i = 0; i < finalRoute.length - 1; i++) {
+    const u = finalRoute[i];
+    const v = finalRoute[i + 1];
+    const segment = tspResult.pathMatrix[u][v];
+    if (i === 0) fullTurnByTurn.push(...segment);
+    else fullTurnByTurn.push(...segment.slice(1));
+  }
 
   const t1 = performance.now();
-  const totalWeight = selected.reduce((s, p) => s + p.weight, 0);
-  const utilPct = Math.round((totalWeight / capacity) * 1000) / 10;
+  const runtimeMs = (t1 - t0).toFixed(2);
 
-  // Update Stats
+  // Render Stats
+  const totalWeight = selected.reduce((sum, p) => sum + p.weight, 0);
+  const fillPct = ((totalWeight / capacity) * 100).toFixed(1);
+
   document.getElementById("stat-weight").textContent = totalWeight + " kg";
-  document.getElementById("stat-util").textContent = utilPct + "% of " + capacity + " kg capacity";
+  document.getElementById("stat-util").textContent = fillPct + "% of " + capacity + " kg capacity";
   document.getElementById("stat-utility").textContent = maxValue + " pts";
-  document.getElementById("stat-distance").textContent = totalDist.toFixed(2) + " km";
+  document.getElementById("stat-distance").textContent = finalDist.toFixed(2) + " km";
   document.getElementById("stat-stops").textContent = activeStops.length + " customer stops";
-  document.getElementById("stat-runtime").textContent = (t1 - t0).toFixed(2) + " ms";
-  document.getElementById("manifest-count-tag").textContent = sorted.length + " Total Parcels";
+  document.getElementById("stat-runtime").textContent = runtimeMs + " ms";
 
-  // Render Route Steps
-  const routeCont = document.getElementById("route-steps-container");
-  routeCont.innerHTML = "";
-  route.forEach((stop, idx) => {
-    const nodeSpan = document.createElement("span");
-    nodeSpan.className = "node-chip " + (stop === "Hub" ? "hub" : "");
-    nodeSpan.innerHTML = (stop === "Hub" ? "🟡 " : "📍 ") + (idx === 0 ? "Depot: " : (idx === route.length - 1 ? "Return: " : "Stop " + idx + ": ")) + stop;
-    routeCont.appendChild(nodeSpan);
+  // Render Timeline Chips
+  const stepsContainer = document.getElementById("route-steps-container");
+  stepsContainer.innerHTML = "";
+  finalRoute.forEach((node, idx) => {
+    const isHub = (node === "Hub");
+    const chip = document.createElement("div");
+    chip.className = "node-chip" + (isHub ? " hub" : "");
+    chip.innerHTML = isHub ? `<strong>Depot:</strong> ${node}` : `<strong>Stop ${idx}:</strong> ${node}`;
+    stepsContainer.appendChild(chip);
 
-    if (idx < route.length - 1) {
-      const arrow = document.createElement("span");
-      arrow.className = "arrow-icon";
-      arrow.textContent = "➔";
-      routeCont.appendChild(arrow);
+    if (idx < finalRoute.length - 1) {
+      const arr = document.createElement("span");
+      arr.className = "arrow-icon";
+      arr.innerHTML = "&rarr;";
+      stepsContainer.appendChild(arr);
     }
   });
 
-  document.getElementById("turn-by-turn-text").textContent = "Turn-by-Turn Road Waypoints: " + turnByTurn.join(" ➔ ");
+  document.getElementById("turn-by-turn-text").innerHTML =
+    `<strong>Turn-by-Turn Road Waypoints:</strong> ` + fullTurnByTurn.join(" &rarr; ");
 
-  // Render Table
+  // Render Manifest Table
+  document.getElementById("manifest-count-tag").textContent = sorted.length + " Parcels";
   const tbody = document.querySelector("#parcels-table tbody");
   tbody.innerHTML = "";
   const selectedSet = new Set(selected.map(p => p.id));
@@ -1057,8 +1123,7 @@ function runOptimization() {
       <td>${p.customer}</td>
       <td>${p.dest}</td>
       <td>${p.weight} kg</td>
-      <td>${p.deadline.toFixed(1)} hrs</td>
-      <td>${p.priority}/10</td>
+      <td>${p.deadline.toFixed(1)}h</td>
       <td><strong>${p.value}</strong></td>
     `;
     tbody.appendChild(tr);
@@ -1074,7 +1139,7 @@ function runOptimization() {
   }
 
   // Draw Graph
-  renderGraph(route);
+  renderGraph(finalRoute);
 }
 
 function renderDPMatrix(dp, parcels, W, selectedSet) {
@@ -1150,12 +1215,12 @@ function renderGraph(activeRoute) {
     const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     circle.setAttribute("cx", node.x);
     circle.setAttribute("cy", node.y);
-    circle.setAttribute("r", node.isHub ? 16 : (activeStopsSet.has(id) ? 13 : 8));
+    circle.setAttribute("r", node.isHub ? 15 : (activeStopsSet.has(id) ? 12 : 7.5));
     circle.setAttribute("fill", node.isHub ? "#f59e0b" : (activeStopsSet.has(id) ? "#10b981" : "#94a3b8"));
 
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("x", node.x);
-    text.setAttribute("y", node.y + (node.isHub ? 28 : 24));
+    text.setAttribute("y", node.y + (node.isHub ? 26 : 22));
     text.textContent = id;
 
     g.appendChild(circle);
