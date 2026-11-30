@@ -76,6 +76,7 @@ mini_courier_planner/
 ├── server.py                      # Local HTTP server for browser dashboard
 ├── README.md                      # Project documentation and execution guide
 ├── REPORT.md                      # Comprehensive academic project report
+├── REPORT.pdf                     # Publication-grade 11-page academic PDF report
 ├── REPORT.html                    # Visual interactive report dashboard
 ├── VIVA_PREP.md                   # Master Viva-Voce preparation guide
 ├── main.py                        # Interactive CLI menu application
