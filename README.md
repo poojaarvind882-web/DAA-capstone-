@@ -79,7 +79,6 @@ mini_courier_planner/
 ├── REPORT.html                    # Visual interactive report dashboard
 ├── VIVA_PREP.md                   # Master Viva-Voce preparation guide
 ├── main.py                        # Interactive CLI menu application
-├── generate_artifacts.py          # Script to regenerate charts & screenshots
 ├── .gitignore                     # Git configuration
 │
 ├── data/                          # Input Datasets & Network Topology
