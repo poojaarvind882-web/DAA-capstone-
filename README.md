@@ -2,7 +2,7 @@
 
 ### Design & Analysis of Algorithms (ETCCDA302) — Capstone Project
 **K.R. Mangalam University, Gurugram, Haryana**  
-**Author:** Shivam Kumar Roy  
+**Author:** Shaliny singh 
 **Programme:** B.Tech Computer Science & Engineering (B.Tech CSE)  
 **Project Supervisor:** Dr. Shweta Agarwal  
 
