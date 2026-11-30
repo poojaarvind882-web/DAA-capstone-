@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-Courier Planner | Interactive Browser Dashboard</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e3a8a;
+      --secondary: #0284c7;
+      --accent: #10b981;
+      --accent-warm: #f59e0b;
+      --danger: #ef4444;
+      --bg: #0b132b;
+      --card-bg: #1c2541;
+      --card-border: #3a506b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --table-header: #243356;
+      --code-bg: #090e1a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0b132b, #1c2541);
+      border-bottom: 2px solid var(--card-border);
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .header-titles h1 {
+      margin: 0 0 5px 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      color: #60a5fa;
+    }
+    .header-titles p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .author-badge {
+      background: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-align: right;
+    }
+    .author-badge strong { color: #38bdf8; display: block; font-size: 0.95rem; }
+    .author-badge span { color: var(--text-muted); font-size: 0.8rem; }
+    
+    .main-layout {
+      max-width: 1400px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 25px;
+    }
+    @media (max-width: 1024px) {
+      .main-layout { grid-template-columns: 1fr; }
+    }
+    
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+    }
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #38bdf8;
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    select, input {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    select:focus, input:focus {
+      border-color: var(--secondary);
+    }
+    
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .stat-card {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin: 4px 0;
+    }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.warn { color: var(--accent-warm); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .route-banner {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 25px;
+    }
+    .route-steps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    .route-node {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .route-node.hub {
+      background: #854d0e;
+      border-color: #ca8a04;
+      color: #fef08a;
+    }
+    .route-arrow {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid #2d3748;
+    }
+    th {
+      background: var(--table-header);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+    tr:hover { background: rgba(56, 189, 248, 0.05); }
+    
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-loaded { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-deferred { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    /* Interactive Graph Canvas / SVG */
+    #network-svg {
+      width: 100%;
+      height: 380px;
+      background: #090e1a;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+    }
+    .edge-line {
+      stroke: #334155;
+      stroke-width: 2;
+      transition: stroke 0.3s;
+    }
+    .edge-line.active-route {
+      stroke: #38bdf8;
+      stroke-width: 4;
+      stroke-dasharray: 6;
+      animation: dash 1.5s linear infinite;
+    }
+    @keyframes dash {
+      to { stroke-dashoffset: -24; }
+    }
+    .graph-node circle {
+      stroke: #fff;
+      stroke-width: 2;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .graph-node text {
+      font-size: 11px;
+      fill: #e2e8f0;
+      font-weight: 600;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .dp-cell {
+      text-align: center;
+      padding: 6px 8px;
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+    .dp-cell.highlight {
+      background: rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      font-weight: 700;
+    }
+    
+    .timing-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-right: 15px;
+    }
+    .timing-badge strong { color: #38bdf8; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-titles">
+    <h1>Mini-Courier Planner: Interactive Delivery Optimization</h1>
+    <p>Design & Analysis of Algorithms (ETCCDA302) &bull; K.R. Mangalam University, Gurugram</p>
+  </div>
+  <div class="author-badge">
+    <strong>Shivam Kumar Roy (B.Tech CSE)</strong>
+    <span>Faculty In-Charge: Dr. Shweta Agarwal</span>
+  </div>
+</header>
+
+<div class="main-layout">
+  
+  <!-- Left Control Sidebar -->
+  <aside>
+    <div class="panel">
+      <h3 class="panel-title">Trip Configuration</h3>
+      
+      <div class="form-group">
+        <label for="dataset-select">Select Input Dataset:</label>
+        <select id="dataset-select" onchange="loadSelectedDataset()">
+          <option value="small">Small Dataset (6 Parcels, 20 kg)</option>
+          <option value="unseen" selected>Unseen Evaluation (8 Parcels, 25 kg)</option>
+          <option value="medium">Medium Dataset (25 Parcels, 60 kg)</option>
+          <option value="large">Large Dataset (100 Parcels, 250 kg)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="capacity-input">Vehicle Max Payload (kg):</label>
+        <input type="number" id="capacity-input" value="25" min="5" max="500">
+      </div>
+
+      <div class="form-group">
+        <label for="sort-select">Prioritization Algorithm:</label>
+        <select id="sort-select">
+          <option value="merge_sort">Merge Sort (Stable, O(N log N))</option>
+          <option value="quick_sort">Quick Sort (Median-3, O(N log N))</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="opt-2opt" checked style="width:auto;">
+          <span>Enable 2-Opt Route Refinement</span>
+        </label>
+      </div>
+
+      <button class="btn" onclick="runOptimization()">Optimize Delivery Trip</button>
+      
+      <div style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--card-border); padding-top: 12px;">
+        Pipeline executes in pure JavaScript directly in your browser:
+        <ul style="padding-left: 18px; margin: 6px 0;">
+          <li>Merge Sort / Quick Sort</li>
+          <li>0/1 Knapsack Dynamic Programming</li>
+          <li>Dijkstra's Algorithm (Min-Heap)</li>
+          <li>Nearest-Neighbor TSP with 2-Opt</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Results Display -->
+  <main>
+    
+    <!-- Top KPI Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Loaded Weight</div>
+        <div class="stat-val accent" id="stat-weight">25 kg</div>
+        <div class="stat-label" id="stat-util">100.0% Capacity</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Utility Score</div>
+        <div class="stat-val" id="stat-utility">628 pts</div>
+        <div class="stat-label">Mathematically Optimal</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Tour Distance</div>
+        <div class="stat-val warn" id="stat-distance">41.30 km</div>
+        <div class="stat-label" id="stat-stops">6 Delivery Stops</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pipeline Runtime</div>
+        <div class="stat-val" id="stat-runtime" style="color:#a78bfa;">0.45 ms</div>
+        <div class="stat-label">Real-time In-Memory</div>
+      </div>
+    </div>
+
+    <!-- Active Tour Banner -->
+    <div class="route-banner">
+      <strong style="color:#38bdf8; font-size: 0.95rem;">OPTIMIZED DELIVERY ROUTE SEQUENCE (Phase 3 Dijkstra + TSP)</strong>
+      <div class="route-steps" id="route-steps-container">
+        <!-- Rendered dynamically -->
+      </div>
+      <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);" id="turn-by-turn-text">
+        <!-- Turn by turn -->
+      </div>
+    </div>
+
+    <!-- Interactive Road Network Map -->
+    <div class="panel">
+      <h3 class="panel-title">Gurugram Road Network & Route Visualization</h3>
+      <svg id="network-svg"></svg>
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
+        <span><span style="color:#eab308;">&#9679;</span> Hub (Depot) &nbsp; <span style="color:#10b981;">&#9679;</span> Active Delivery Stop &nbsp; <span style="color:#64748b;">&#9679;</span> Transit Road Node</span>
+        <span>Blue dashed line indicates active delivery tour loop</span>
+      </div>
+    </div>
+
+    <!-- Loaded & Deferred Parcels Manifest -->
+    <div class="panel">
+      <h3 class="panel-title">Trip Packing & Parcel Prioritization Manifest</h3>
+      <div class="table-container">
+        <table id="parcels-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Parcel ID</th>
+              <th>Customer</th>
+              <th>Destination</th>
+              <th>Weight</th>
+              <th>Deadline</th>
+              <th>Priority</th>
+              <th>Utility Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Dynamic Programming Table Matrix Evidence -->
+    <div class="panel" id="dp-table-panel">
+      <h3 class="panel-title">Dynamic Programming 2D Table Matrix (Phase 2 Evidence)</h3>
+      <div class="table-container" style="max-height: 320px;">
+        <table id="dp-matrix-table">
+          <!-- Rendered dynamically -->
+        </table>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
+        Highlighted green cells illustrate the optimal capacity state values calculated via recurrence: 
+        <code>DP[i][w] = max(DP[i-1][w], DP[i-1][w - w_i] + v_i)</code>
+      </p>
+    </div>
+
+  </main>
+
+</div>
+
+<script>
+// =============================================================================
+// GURUGRAM ROAD NETWORK GRAPH (Phase 1)
+// =============================================================================
+const ROAD_GRAPH = {
+  nodes: {
+    "Hub":          { name: "Central Hub (Sohna Rd)", x: 220, y: 320, isHub: true },
+    "Sec49":        { name: "Sector 49 Commercial",  x: 320, y: 280 },
+    "Sec47":        { name: "Sector 47 Residential", x: 280, y: 220 },
+    "SubhashChowk": { name: "Subhash Chowk Junction", x: 180, y: 240 },
+    "RajivChowk":   { name: "Rajiv Chowk Highway",   x: 230, y: 160 },
+    "Sec14":        { name: "Sector 14 Old Market",  x: 160, y: 100 },
+    "Sec29":        { name: "Sector 29 Leisure Park",x: 340, y: 130 },
+    "CyberCity":    { name: "DLF Cyber City Tech",   x: 420, y: 80 },
+    "UdyogVihar":   { name: "Udyog Vihar Industrial",x: 310, y: 60 },
+    "GolfCourse":   { name: "Golf Course Rd Towers", x: 440, y: 170 },
+    "Sec56":        { name: "Sector 56 Metro Station",x: 420, y: 260 }
+  },
+  edges: [
+    ["Hub", "Sec49", 3.2],
+    ["Hub", "SubhashChowk", 4.5],
+    ["Sec49", "Sec47", 2.8],
+    ["Sec49", "Sec56", 5.4],
+    ["Sec47", "SubhashChowk", 2.4],
+    ["Sec47", "RajivChowk", 5.0],
+    ["SubhashChowk", "RajivChowk", 3.5],
+    ["RajivChowk", "Sec14", 4.2],
+    ["RajivChowk", "Sec29", 5.8],
+    ["Sec14", "Sec29", 3.9],
+    ["Sec14", "UdyogVihar", 6.5],
+    ["Sec29", "CyberCity", 4.1],
+    ["Sec29", "GolfCourse", 4.8],
+    ["CyberCity", "UdyogVihar", 3.0],
+    ["CyberCity", "GolfCourse", 5.2],
+    ["GolfCourse", "Sec56", 3.6]
+  ]
+};
+
+// =============================================================================
+// PRE-BUILT DATASETS
+// =============================================================================
+const DATASETS = {
+  small: {
+    capacity: 20,
+    parcels: [
+      { id: "P01", customer: "Aarav Sharma", dest: "Sec14", weight: 6, priority: 9, deadline: 3.0, value: 111 },
+      { id: "P02", customer: "Priya Verma", dest: "CyberCity", weight: 5, priority: 8, deadline: 2.0, value: 102 },
+      { id: "P03", customer: "Rohan Gupta", dest: "Sec29", weight: 8, priority: 6, deadline: 5.0, value: 79 },
+      { id: "P04", customer: "Ananya Rao", dest: "GolfCourse", weight: 4, priority: 7, deadline: 4.0, value: 90 },
+      { id: "P05", customer: "Kabir Singh", dest: "Sec49", weight: 7, priority: 5, deadline: 6.0, value: 68 },
+      { id: "P06", customer: "Neha Kapoor", dest: "Sec56", weight: 3, priority: 10, deadline: 1.5, value: 122 }
+    ]
+  },
+  unseen: {
+    capacity: 25,
+    parcels: [
+      { id: "U01", customer: "Dr. Ramanujan", dest: "CyberCity", weight: 5, priority: 10, deadline: 1.0, value: 123 },
+      { id: "U02", customer: "Prof. Swaminathan", dest: "Sec14", weight: 7, priority: 8, deadline: 3.5, value: 100 },
+      { id: "U03", customer: "Kalpana Chawla", dest: "GolfCourse", weight: 4, priority: 9, deadline: 2.0, value: 112 },
+      { id: "U04", customer: "Homi Bhabha", dest: "Sec29", weight: 6, priority: 7, deadline: 4.0, value: 90 },
+      { id: "U05", customer: "Vikram Sarabhai", dest: "Sec56", weight: 8, priority: 6, deadline: 5.0, value: 79 },
+      { id: "U06", customer: "C.V. Raman", dest: "UdyogVihar", weight: 3, priority: 9, deadline: 1.5, value: 112 },
+      { id: "U07", customer: "Satyendra Bose", dest: "Sec49", weight: 5, priority: 5, deadline: 6.0, value: 68 },
+      { id: "U08", customer: "APJ Abdul Kalam", dest: "RajivChowk", weight: 2, priority: 10, deadline: 0.8, value: 123 }
+    ]
+  },
+  medium: {
+    capacity: 60,
+    parcels: [] // Will generate deterministically
+  },
+  large: {
+    capacity: 250,
+    parcels: []
+  }
+};
+
+// Generate Medium and Large sets
+(function seedDatasets() {
+  const dests = ["Sec49", "Sec47", "SubhashChowk", "Sec14", "Sec29", "CyberCity", "GolfCourse", "Sec56", "UdyogVihar", "RajivChowk"];
+  const names = ["Amit", "Sunita", "Vikram", "Pooja", "Rahul", "Divya", "Sanjay", "Kavita", "Deepak", "Meera"];
+  for (let i = 1; i <= 25; i++) {
+    const d = dests[i % dests.length];
+    const w = ((i * 3) % 11) + 3;
+    const p = ((i * 7) % 8) + 3;
+    const dead = ((i * 1.5) % 10) + 1.5;
+    const val = p * 10 + Math.max(1, Math.floor(24 - dead));
+    DATASETS.medium.parcels.push({
+      id: "M" + (i < 10 ? "0" + i : i),
+      customer: names[i % names.length] + " " + String.fromCharCode(65 + i),
+      dest: d, weight: w, priority: p, deadline: dead, value: val
+    });
+  }
+  for (let i = 1; i <= 100; i++) {
+    const d = dests[i % dests.length];
+    const w = ((i * 5) % 14) + 2;
+    const p = (i % 10) + 1;
+    const dead = ((i * 2.3) % 12) + 1.0;
+    const val = p * 10 + Math.max(1, Math.floor(24 - dead));
+    DATASETS.large.parcels.push({
+      id: "L" + (i < 10 ? "00" + i : (i < 100 ? "0" + i : i)),
+      customer: "Customer " + i,
+      dest: d, weight: w, priority: p, deadline: dead, value: val
+    });
+  }
+})();
+
+// =============================================================================
+// ALGORITHMS (Phase 2 & Phase 3)
+// =============================================================================
+
+function mergeSort(arr) {
+  if (arr.length <= 1) return arr;
+  const mid = Math.floor(arr.length / 2);
+  const left = mergeSort(arr.slice(0, mid));
+  const right = mergeSort(arr.slice(mid));
+  return merge(left, right);
+}
+
+function merge(left, right) {
+  let res = [], i = 0, j = 0;
+  while (i < left.length && j < right.length) {
+    // Primary: deadline asc, Secondary: priority desc
+    if (left[i].deadline < right[j].deadline || (left[i].deadline === right[j].deadline && left[i].priority >= right[j].priority)) {
+      res.push(left[i++]);
+    } else {
+      res.push(right[j++]);
+    }
+  }
+  return res.concat(left.slice(i)).concat(right.slice(j));
+}
+
+function knapsack01(parcels, capacity) {
+  const N = parcels.length;
+  const W = capacity;
+  const dp = Array.from({ length: N + 1 }, () => new Array(W + 1).fill(0));
+
+  for (let i = 1; i <= N; i++) {
+    const item = parcels[i - 1];
+    for (let w = 0; w <= W; w++) {
+      if (item.weight <= w) {
+        dp[i][w] = Math.max(dp[i - 1][w], dp[i - 1][w - item.weight] + item.value);
+      } else {
+        dp[i][w] = dp[i - 1][w];
+      }
+    }
+  }
+
+  // Backtracking
+  let selected = [];
+  let remainingW = W;
+  for (let i = N; i > 0; i--) {
+    if (dp[i][remainingW] !== dp[i - 1][remainingW]) {
+      selected.push(parcels[i - 1]);
+      remainingW -= parcels[i - 1].weight;
+    }
+  }
+  selected.reverse();
+  const selectedIds = new Set(selected.map(p => p.id));
+  const deferred = parcels.filter(p => !selectedIds.has(p.id));
+
+  return { selected, deferred, dpTable: dp, maxValue: dp[N][W] };
+}
+
+function dijkstra(startNode) {
+  const dist = {};
+  const parent = {};
+  const unvisited = new Set(Object.keys(ROAD_GRAPH.nodes));
+
+  for (const n in ROAD_GRAPH.nodes) {
+    dist[n] = Infinity;
+    parent[n] = null;
+  }
+  dist[startNode] = 0;
+
+  while (unvisited.size > 0) {
+    let curr = null;
+    let minDist = Infinity;
+    for (const n of unvisited) {
+      if (dist[n] < minDist) {
+        minDist = dist[n];
+        curr = n;
+      }
+    }
+    if (curr === null || minDist === Infinity) break;
+    unvisited.delete(curr);
+
+    // Get neighbors
+    for (const [u, v, w] of ROAD_GRAPH.edges) {
+      if (u === curr && unvisited.has(v)) {
+        if (dist[curr] + w < dist[v]) {
+          dist[v] = Math.round((dist[curr] + w) * 100) / 100;
+          parent[v] = curr;
+        }
+      } else if (v === curr && unvisited.has(u)) {
+        if (dist[curr] + w < dist[u]) {
+          dist[u] = Math.round((dist[curr] + w) * 100) / 100;
+          parent[u] = curr;
+        }
+      }
+    }
+  }
+  return { dist, parent };
+}
+
+function reconstructPath(parents, start, end) {
+  if (start === end) return [start];
+  let path = [];
+  let curr = end;
+  while (curr) {
+    path.push(curr);
+    if (curr === start) break;
+    curr = parents[curr];
+  }
+  return path.reverse();
+}
+
+function nearestNeighborTSP(stops) {
+  let unvisited = new Set(stops);
+  unvisited.delete("Hub");
+  let route = ["Hub"];
+  let curr = "Hub";
+  let totalDist = 0;
+
+  // Precompute all-pairs shortest paths for stops
+  const distMatrix = {};
+  const pathMatrix = {};
+  const allStops = ["Hub", ...stops];
+  for (const u of allStops) {
+    distMatrix[u] = {};
+    pathMatrix[u] = {};
+    const { dist, parent } = dijkstra(u);
+    for (const v of allStops) {
+      distMatrix[u][v] = dist[v];
+      pathMatrix[u][v] = reconstructPath(parent, u, v);
+    }
+  }
+
+  while (unvisited.size > 0) {
+    let nextNode = null;
+    let minDist = Infinity;
+    for (const n of unvisited) {
+      if (distMatrix[curr][n] < minDist) {
+        minDist = distMatrix[curr][n];
+        nextNode = n;
+      }
+    }
+    route.push(nextNode);
+    unvisited.delete(nextNode);
+    totalDist += minDist;
+    curr = nextNode;
+  }
+  // Return to Hub
+  totalDist += distMatrix[curr]["Hub"];
+  route.push("Hub");
+
+  // 2-Opt Optimization
+  if (route.length > 4) {
+    let improved = true;
+    while (improved) {
+      improved = false;
+      for (let i = 1; i < route.length - 2; i++) {
+        for (let j = i + 1; j < route.length - 1; j++) {
+          const oldD = distMatrix[route[i - 1]][route[i]] + distMatrix[route[j]][route[j + 1]];
+          const newD = distMatrix[route[i - 1]][route[j]] + distMatrix[route[i]][route[j + 1]];
+          if (newD < oldD - 0.001) {
+            route = route.slice(0, i).concat(route.slice(i, j + 1).reverse()).concat(route.slice(j + 1));
+            totalDist += (newD - oldD);
+            improved = true;
+            break;
+          }
+        }
+        if (improved) break;
+      }
+    }
+  }
+
+  // Turn by turn
+  let turnByTurn = [];
+  for (let i = 0; i < route.length - 1; i++) {
+    const leg = pathMatrix[route[i]][route[i + 1]];
+    if (i === 0) turnByTurn.push(...leg);
+    else turnByTurn.push(...leg.slice(1));
+  }
+
+  return { route, totalDist: Math.round(totalDist * 100) / 100, turnByTurn, distMatrix };
+}
+
+// =============================================================================
+// UI RENDERING & CONTROLLER
+// =============================================================================
+
+function loadSelectedDataset() {
+  const type = document.getElementById("dataset-select").value;
+  const ds = DATASETS[type];
+  document.getElementById("capacity-input").value = ds.capacity;
+  runOptimization();
+}
+
+function runOptimization() {
+  const type = document.getElementById("dataset-select").value;
+  const capacity = parseInt(document.getElementById("capacity-input").value) || 20;
+  const rawParcels = DATASETS[type].parcels;
+
+  const t0 = performance.now();
+
+  // 1. Sort
+  const sorted = mergeSort([...rawParcels]);
+
+  // 2. Knapsack DP
+  const { selected, deferred, dpTable, maxValue } = knapsack01(sorted, capacity);
+
+  // 3. Routing
+  const activeStops = [...new Set(selected.map(p => p.dest))];
+  const { route, totalDist, turnByTurn } = nearestNeighborTSP(activeStops);
+
+  const t1 = performance.now();
+  const totalWeight = selected.reduce((s, p) => s + p.weight, 0);
+  const utilPct = Math.round((totalWeight / capacity) * 1000) / 10;
+
+  // Update Stats
+  document.getElementById("stat-weight").textContent = totalWeight + " kg";
+  document.getElementById("stat-util").textContent = utilPct + "% of " + capacity + " kg capacity";
+  document.getElementById("stat-utility").textContent = maxValue + " pts";
+  document.getElementById("stat-distance").textContent = totalDist.toFixed(2) + " km";
+  document.getElementById("stat-stops").textContent = activeStops.length + " customer stops";
+  document.getElementById("stat-runtime").textContent = (t1 - t0).toFixed(2) + " ms";
+
+  // Render Route Steps
+  const routeCont = document.getElementById("route-steps-container");
+  routeCont.innerHTML = "";
+  route.forEach((stop, idx) => {
+    const nodeSpan = document.createElement("span");
+    nodeSpan.className = "route-node " + (stop === "Hub" ? "hub" : "");
+    nodeSpan.textContent = (idx === 0 ? "Depot: " : (idx === route.length - 1 ? "Return: " : "Stop " + idx + ": ")) + stop;
+    routeCont.appendChild(nodeSpan);
+
+    if (idx < route.length - 1) {
+      const arrow = document.createElement("span");
+      arrow.className = "route-arrow";
+      arrow.textContent = "➔";
+      routeCont.appendChild(arrow);
+    }
+  });
+
+  document.getElementById("turn-by-turn-text").textContent = "Turn-by-Turn Road Waypoints: " + turnByTurn.join(" ➔ ");
+
+  // Render Table
+  const tbody = document.querySelector("#parcels-table tbody");
+  tbody.innerHTML = "";
+  const selectedSet = new Set(selected.map(p => p.id));
+  sorted.forEach(p => {
+    const isLoaded = selectedSet.has(p.id);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="badge-status ${isLoaded ? 'badge-loaded' : 'badge-deferred'}">${isLoaded ? 'LOADED' : 'DEFERRED'}</span></td>
+      <td><strong>${p.id}</strong></td>
+      <td>${p.customer}</td>
+      <td>${p.dest}</td>
+      <td>${p.weight} kg</td>
+      <td>${p.deadline.toFixed(1)} hrs</td>
+      <td>${p.priority}/10</td>
+      <td><strong>${p.value}</strong></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Render DP Table (for small & unseen datasets)
+  const dpPanel = document.getElementById("dp-table-panel");
+  if (sorted.length <= 10 && capacity <= 35) {
+    dpPanel.style.display = "block";
+    renderDPMatrix(dpTable, sorted, capacity, selectedSet);
+  } else {
+    dpPanel.style.display = "none";
+  }
+
+  // Draw Graph
+  renderGraph(route);
+}
+
+function renderDPMatrix(dp, parcels, W, selectedSet) {
+  const table = document.getElementById("dp-matrix-table");
+  table.innerHTML = "";
+
+  // Header
+  let thead = "<thead><tr><th>Item \\ Weight</th>";
+  for (let w = 0; w <= W; w++) thead += `<th>${w}</th>`;
+  thead += "</tr></thead>";
+  table.innerHTML = thead;
+
+  const tbody = document.createElement("tbody");
+  // Row 0
+  let r0 = "<tr><td><strong>Base (0 items)</strong></td>";
+  for (let w = 0; w <= W; w++) r0 += `<td>0</td>`;
+  r0 += "</tr>";
+  tbody.innerHTML = r0;
+
+  for (let i = 1; i <= parcels.length; i++) {
+    const p = parcels[i - 1];
+    let row = `<tr><td><strong>${p.id}</strong> (w=${p.weight}, v=${p.value})</td>`;
+    for (let w = 0; w <= W; w++) {
+      const isSelected = selectedSet.has(p.id) && dp[i][w] !== dp[i - 1][w];
+      row += `<td class="dp-cell ${isSelected ? 'highlight' : ''}">${dp[i][w]}</td>`;
+    }
+    row += "</tr>";
+    tbody.innerHTML += row;
+  }
+  table.appendChild(tbody);
+}
+
+function renderGraph(activeRoute) {
+  const svg = document.getElementById("network-svg");
+  svg.innerHTML = "";
+
+  // Create defs for marker/glow
+  const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+  svg.appendChild(defs);
+
+  // Set of route edges
+  const routeEdges = new Set();
+  for (let i = 0; i < activeRoute.length - 1; i++) {
+    const u = activeRoute[i];
+    const v = activeRoute[i + 1];
+    routeEdges.add(u + "->" + v);
+    routeEdges.add(v + "->" + u);
+  }
+
+  // Draw Base Edges
+  ROAD_GRAPH.edges.forEach(([u, v, dist]) => {
+    const n1 = ROAD_GRAPH.nodes[u];
+    const n2 = ROAD_GRAPH.nodes[v];
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", n1.x);
+    line.setAttribute("y1", n1.y);
+    line.setAttribute("x2", n2.x);
+    line.setAttribute("y2", n2.y);
+    line.setAttribute("class", "edge-line" + (routeEdges.has(u + "->" + v) ? " active-route" : ""));
+    svg.appendChild(line);
+
+    // Distance label
+    const midX = (n1.x + n2.x) / 2;
+    const midY = (n1.y + n2.y) / 2;
+    const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    txt.setAttribute("x", midX);
+    txt.setAttribute("y", midY - 4);
+    txt.setAttribute("fill", "#64748b");
+    txt.setAttribute("font-size", "10px");
+    txt.setAttribute("text-anchor", "middle");
+    txt.textContent = dist + "km";
+    svg.appendChild(txt);
+  });
+
+  // Draw Nodes
+  const activeStopsSet = new Set(activeRoute);
+  for (const [id, node] of Object.entries(ROAD_GRAPH.nodes)) {
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "graph-node");
+
+    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    circle.setAttribute("cx", node.x);
+    circle.setAttribute("cy", node.y);
+    circle.setAttribute("r", node.isHub ? 15 : (activeStopsSet.has(id) ? 12 : 8));
+    circle.setAttribute("fill", node.isHub ? "#eab308" : (activeStopsSet.has(id) ? "#10b981" : "#475569"));
+    circle.setAttribute("stroke", "#0b132b");
+    circle.setAttribute("stroke-width", "2");
+
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.setAttribute("x", node.x);
+    text.setAttribute("y", node.y + (node.isHub ? 25 : 22));
+    text.textContent = id;
+
+    g.appendChild(circle);
+    g.appendChild(text);
+    svg.appendChild(g);
+  }
+}
+
+// Initial Run on page load
+window.addEventListener("DOMContentLoaded", () => {
+  runOptimization();
+});
+</script>
+
+</body>
+</html>

@@ -70,7 +70,10 @@ The software synthesizes four core computer science algorithm paradigms:
 ```text
 mini_courier_planner/
 ├── requirements.txt               # Dependencies file (Pillow>=9.0.0)
-├── run.bat                        # Windows 1-click batch launcher
+├── run.bat                        # Windows 1-click CLI batch launcher
+├── run_browser.bat                # Windows 1-click Interactive Browser Dashboard launcher
+├── web_dashboard.html             # Standalone Interactive Browser Dashboard (Runs 100% in browser)
+├── server.py                      # Local HTTP server for browser dashboard
 ├── README.md                      # Project documentation and execution guide
 ├── REPORT.md                      # Comprehensive academic project report
 ├── REPORT.html                    # Visual interactive report dashboard
@@ -159,7 +162,20 @@ This launches the interactive terminal menu:
 --------------------------------------------------------------------------------
 ```
 
-### Step 3: Run Automated Unit Tests
+### Step 3: Run in Web Browser (Interactive Visual Dashboard)
+You have two quick ways to run the interactive GUI directly in your browser:
+* **Option A (Instant / Zero-Setup):** Simply double-click **`web_dashboard.html`** to open it in Chrome, Edge, or Firefox. It runs 100% locally and offline!
+* **Option B (Local Web Server):** Double-click **`run_browser.bat`** (or execute `python server.py`), which launches the local HTTP server and automatically opens `http://localhost:8080/web_dashboard.html`.
+
+In the browser dashboard you can:
+- Select Small, Medium, Large, or Unseen datasets from a dropdown.
+- Adjust vehicle payload capacity on the fly.
+- Toggle 2-Opt route refinement.
+- View the real-time **animated Gurugram road graph (SVG)** with highlighted delivery routes.
+- Inspect the complete **2D Dynamic Programming matrix** with highlighted backtracking decisions.
+- View step-by-step turn-by-turn road waypoints and execution runtimes.
+
+### Step 4: Run Automated Unit Tests
 To verify all algorithmic invariants, stability, optimality, and edge cases:
 ```bash
 python -m unittest discover -s tests -v
