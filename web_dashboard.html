@@ -3,209 +3,446 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mini-Courier Planner | Interactive Browser Dashboard</title>
+  <title>Mini-Courier Planner | Intelligent Logistics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f2942;
-      --primary-light: #1e3a8a;
-      --secondary: #0284c7;
-      --accent: #10b981;
-      --accent-warm: #f59e0b;
-      --danger: #ef4444;
-      --bg: #0b132b;
-      --card-bg: #1c2541;
-      --card-border: #3a506b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --table-header: #243356;
-      --code-bg: #090e1a;
+      --bg-base: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-subtle: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-focus: #3b82f6;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-sub: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent-green: #10b981;
+      --accent-green-soft: #ecfdf5;
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: #fffbeb;
+      --accent-purple: #8b5cf6;
+      --accent-purple-soft: #f5f3ff;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Top Navigation Header */
     header {
-      background: linear-gradient(135deg, #0b132b, #1c2541);
-      border-bottom: 2px solid var(--card-border);
-      padding: 20px 30px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-content {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 28px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 15px;
+      gap: 16px;
     }
-    .header-titles h1 {
-      margin: 0 0 5px 0;
-      font-size: 1.6rem;
-      letter-spacing: -0.5px;
-      color: #60a5fa;
-    }
-    .header-titles p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .author-badge {
-      background: rgba(2, 132, 199, 0.15);
-      border: 1px solid rgba(2, 132, 199, 0.3);
-      padding: 8px 16px;
-      border-radius: 8px;
-      text-align: right;
-    }
-    .author-badge strong { color: #38bdf8; display: block; font-size: 0.95rem; }
-    .author-badge span { color: var(--text-muted); font-size: 0.8rem; }
-    
-    .main-layout {
-      max-width: 1400px;
-      margin: 25px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 340px 1fr;
-      gap: 25px;
-    }
-    @media (max-width: 1024px) {
-      .main-layout { grid-template-columns: 1fr; }
-    }
-    
-    .panel {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 25px;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
-    }
-    .panel-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: #38bdf8;
-      margin-top: 0;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--card-border);
+    .brand-section {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 14px;
     }
-    
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-light);
+      padding: 6px 14px;
+      border-radius: 9999px;
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .user-info {
+      font-size: 0.82rem;
+      text-align: left;
+    }
+    .user-info strong {
+      color: var(--text-main);
+      display: block;
+    }
+    .user-info span {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Main Container Grid */
+    .container {
+      max-width: 1440px;
+      margin: 28px auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 28px;
+    }
+    @media (max-width: 1100px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 12px;
+    }
+    .card-title .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.15);
+    }
+
+    /* Form Controls */
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-sub);
       margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
-    select, input {
+    select, input[type="number"], input[type="text"] {
       width: 100%;
-      background: #090e1a;
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      font-family: inherit;
       outline: none;
-      transition: border 0.2s;
+      transition: all 0.2s;
     }
     select:focus, input:focus {
-      border-color: var(--secondary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    
-    .btn {
-      width: 100%;
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: white;
-      border: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.2s;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
-    }
-    .btn:active {
-      transform: translateY(0);
-    }
-    
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-    .stat-card {
-      background: #0f172a;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 16px;
-      text-align: center;
-    }
-    .stat-val {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #38bdf8;
-      margin: 4px 0;
-    }
-    .stat-val.accent { color: var(--accent); }
-    .stat-val.warn { color: var(--accent-warm); }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    
-    .route-banner {
-      background: #0f172a;
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 16px 20px;
-      margin-bottom: 25px;
-    }
-    .route-steps {
+
+    /* Custom Checkbox Toggle */
+    .toggle-group {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.95rem;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-card-subtle);
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 20px;
     }
-    .route-node {
-      background: #1e293b;
-      border: 1px solid #334155;
-      padding: 4px 12px;
-      border-radius: 6px;
+    .toggle-group span {
+      font-size: 0.85rem;
       font-weight: 600;
-      color: #e2e8f0;
+      color: var(--text-sub);
     }
-    .route-node.hub {
-      background: #854d0e;
-      border-color: #ca8a04;
-      color: #fef08a;
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
     }
-    .route-arrow {
-      color: #38bdf8;
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cbd5e1;
+      transition: .3s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Action Button */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
       font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
-    
-    .table-container {
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    /* KPI Stats Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--kpi-accent, #3b82f6);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 6px 0 2px 0;
+      letter-spacing: -0.5px;
+    }
+    .kpi-subtext {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Delivery Route Timeline Banner */
+    .route-timeline-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .route-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .route-header strong {
+      font-size: 0.95rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .route-chips-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       overflow-x: auto;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      margin-top: 10px;
+      padding-bottom: 6px;
+    }
+    .node-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .node-chip.hub {
+      background: var(--accent-amber-soft);
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .arrow-icon {
+      color: #94a3b8;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .waypoint-path {
+      background: var(--bg-card-subtle);
+      border: 1px dashed var(--border-light);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* SVG Road Network Map */
+    .map-container {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    #network-svg {
+      width: 100%;
+      height: 420px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .road-edge {
+      stroke: #cbd5e1;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      transition: stroke 0.3s;
+    }
+    .road-edge.active-route {
+      stroke: #2563eb;
+      stroke-width: 4.5;
+      stroke-dasharray: 8;
+      animation: dashMove 1.8s linear infinite;
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -32; }
+    }
+    .map-node circle {
+      stroke: #ffffff;
+      stroke-width: 3;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .map-node:hover circle {
+      transform: scale(1.15);
+    }
+    .map-node text {
+      font-size: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      fill: #1e293b;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+    .distance-tag {
+      font-size: 10px;
+      font-weight: 600;
+      fill: #64748b;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Tables */
+    .table-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
     table {
       width: 100%;
@@ -213,206 +450,233 @@
       font-size: 0.88rem;
     }
     th, td {
-      padding: 10px 14px;
+      padding: 12px 16px;
       text-align: left;
-      border-bottom: 1px solid #2d3748;
+      border-bottom: 1px solid var(--border-light);
     }
     th {
-      background: var(--table-header);
-      color: #cbd5e1;
-      font-weight: 600;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    tr:nth-child(even) { background: rgba(255,255,255,0.02); }
-    tr:hover { background: rgba(56, 189, 248, 0.05); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background-color: #f8fafc; }
     
-    .badge-status {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .badge-loaded { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
-    .badge-deferred { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
-
-    /* Interactive Graph Canvas / SVG */
-    #network-svg {
-      width: 100%;
-      height: 380px;
-      background: #090e1a;
-      border-radius: 8px;
-      border: 1px solid var(--card-border);
-    }
-    .edge-line {
-      stroke: #334155;
-      stroke-width: 2;
-      transition: stroke 0.3s;
-    }
-    .edge-line.active-route {
-      stroke: #38bdf8;
-      stroke-width: 4;
-      stroke-dasharray: 6;
-      animation: dash 1.5s linear infinite;
-    }
-    @keyframes dash {
-      to { stroke-dashoffset: -24; }
-    }
-    .graph-node circle {
-      stroke: #fff;
-      stroke-width: 2;
-      transition: transform 0.2s;
-      cursor: pointer;
-    }
-    .graph-node text {
-      font-size: 11px;
-      fill: #e2e8f0;
-      font-weight: 600;
-      text-anchor: middle;
-      pointer-events: none;
-    }
-    .dp-cell {
-      text-align: center;
-      padding: 6px 8px;
-      font-family: monospace;
-      font-size: 0.8rem;
-    }
-    .dp-cell.highlight {
-      background: rgba(16, 185, 129, 0.25);
-      color: #34d399;
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.76rem;
       font-weight: 700;
     }
-    
-    .timing-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-right: 15px;
+    .badge-loaded {
+      background: var(--accent-green-soft);
+      color: #047857;
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
-    .timing-badge strong { color: #38bdf8; }
+    .badge-deferred {
+      background: var(--accent-amber-soft);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    /* DP Matrix Cells */
+    .dp-cell {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 6px 8px;
+    }
+    .dp-cell.highlight {
+      background: #ecfdf5 !important;
+      color: #047857;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    footer {
+      max-width: 1440px;
+      margin: 40px auto 30px auto;
+      padding: 20px 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-light);
+    }
   </style>
 </head>
 <body>
 
+<!-- Header -->
 <header>
-  <div class="header-titles">
-    <h1>Mini-Courier Planner: Interactive Delivery Optimization</h1>
-    <p>Design & Analysis of Algorithms (ETCCDA302) &bull; K.R. Mangalam University, Gurugram</p>
-  </div>
-  <div class="author-badge">
-    <strong>Shivam Kumar Roy (B.Tech CSE)</strong>
-    <span>Faculty In-Charge: Dr. Shweta Agarwal</span>
+  <div class="header-content">
+    <div class="brand-section">
+      <div class="brand-icon">📦</div>
+      <div class="brand-title">
+        <h1>Mini-Courier Planner</h1>
+        <p>Design & Analysis of Algorithms (ETCCDA302) &bull; K.R. Mangalam University</p>
+      </div>
+    </div>
+    <div class="user-pill">
+      <div class="avatar">SR</div>
+      <div class="user-info">
+        <strong>Shivam Kumar Roy</strong>
+        <span>Faculty Guide: Dr. Shweta Agarwal</span>
+      </div>
+    </div>
   </div>
 </header>
 
-<div class="main-layout">
-  
-  <!-- Left Control Sidebar -->
+<div class="container">
+
+  <!-- Left Sidebar / Trip Parameters -->
   <aside>
-    <div class="panel">
-      <h3 class="panel-title">Trip Configuration</h3>
-      
+    <div class="card">
+      <div class="card-title">
+        <span>Trip Configuration</span>
+        <span class="tag">Parameters</span>
+      </div>
+
       <div class="form-group">
-        <label for="dataset-select">Select Input Dataset:</label>
+        <label for="dataset-select">Select Evaluation Dataset</label>
         <select id="dataset-select" onchange="loadSelectedDataset()">
-          <option value="small">Small Dataset (6 Parcels, 20 kg)</option>
           <option value="unseen" selected>Unseen Evaluation (8 Parcels, 25 kg)</option>
+          <option value="small">Small Dataset (6 Parcels, 20 kg)</option>
           <option value="medium">Medium Dataset (25 Parcels, 60 kg)</option>
-          <option value="large">Large Dataset (100 Parcels, 250 kg)</option>
+          <option value="large">Large Fleet Run (100 Parcels, 250 kg)</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label for="capacity-input">Vehicle Max Payload (kg):</label>
+        <label for="capacity-input">Vehicle Max Payload (kg)</label>
         <input type="number" id="capacity-input" value="25" min="5" max="500">
       </div>
 
       <div class="form-group">
-        <label for="sort-select">Prioritization Algorithm:</label>
+        <label for="sort-select">Sorting Strategy</label>
         <select id="sort-select">
           <option value="merge_sort">Merge Sort (Stable, O(N log N))</option>
           <option value="quick_sort">Quick Sort (Median-3, O(N log N))</option>
         </select>
       </div>
 
-      <div class="form-group">
-        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-          <input type="checkbox" id="opt-2opt" checked style="width:auto;">
-          <span>Enable 2-Opt Route Refinement</span>
+      <div class="toggle-group">
+        <span>2-Opt Route Refinement</span>
+        <label class="switch">
+          <input type="checkbox" id="opt-2opt" checked>
+          <span class="slider"></span>
         </label>
       </div>
 
-      <button class="btn" onclick="runOptimization()">Optimize Delivery Trip</button>
-      
-      <div style="margin-top: 20px; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--card-border); padding-top: 12px;">
-        Pipeline executes in pure JavaScript directly in your browser:
-        <ul style="padding-left: 18px; margin: 6px 0;">
-          <li>Merge Sort / Quick Sort</li>
-          <li>0/1 Knapsack Dynamic Programming</li>
-          <li>Dijkstra's Algorithm (Min-Heap)</li>
-          <li>Nearest-Neighbor TSP with 2-Opt</li>
-        </ul>
+      <button class="btn-primary" onclick="runOptimization()">
+        <span>Run Optimization Engine</span>
+        <span>➔</span>
+      </button>
+
+      <div style="margin-top: 22px; padding: 14px; background: var(--bg-card-subtle); border-radius: 12px; font-size: 0.8rem; color: var(--text-sub);">
+        <strong style="color:#0f172a; display:block; margin-bottom:6px;">Integrated Pipeline:</strong>
+        &bull; Stable Deadline Prioritization<br>
+        &bull; 0/1 Knapsack Dynamic Programming<br>
+        &bull; Min-Heap Dijkstra Shortest Path<br>
+        &bull; Nearest-Neighbor TSP + 2-Opt
       </div>
     </div>
   </aside>
 
-  <!-- Right Results Display -->
+  <!-- Right Main Content -->
   <main>
-    
-    <!-- Top KPI Stats -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Total Loaded Weight</div>
-        <div class="stat-val accent" id="stat-weight">25 kg</div>
-        <div class="stat-label" id="stat-util">100.0% Capacity</div>
+
+    <!-- Top KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--kpi-accent: #10b981;">
+        <div class="kpi-label">Payload Capacity Loaded</div>
+        <div class="kpi-value" id="stat-weight" style="color: #047857;">25 kg</div>
+        <div class="kpi-subtext" id="stat-util">100.0% of capacity utilized</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Utility Score</div>
-        <div class="stat-val" id="stat-utility">628 pts</div>
-        <div class="stat-label">Mathematically Optimal</div>
+
+      <div class="kpi-card" style="--kpi-accent: #2563eb;">
+        <div class="kpi-label">Total Delivered Utility</div>
+        <div class="kpi-value" id="stat-utility" style="color: #1d4ed8;">628 pts</div>
+        <div class="kpi-subtext">Mathematically optimal value</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Total Tour Distance</div>
-        <div class="stat-val warn" id="stat-distance">41.30 km</div>
-        <div class="stat-label" id="stat-stops">6 Delivery Stops</div>
+
+      <div class="kpi-card" style="--kpi-accent: #f59e0b;">
+        <div class="kpi-label">Total Route Distance</div>
+        <div class="kpi-value" id="stat-distance" style="color: #b45309;">41.30 km</div>
+        <div class="kpi-subtext" id="stat-stops">6 physical customer stops</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Pipeline Runtime</div>
-        <div class="stat-val" id="stat-runtime" style="color:#a78bfa;">0.45 ms</div>
-        <div class="stat-label">Real-time In-Memory</div>
+
+      <div class="kpi-card" style="--kpi-accent: #8b5cf6;">
+        <div class="kpi-label">Engine Computation Time</div>
+        <div class="kpi-value" id="stat-runtime" style="color: #6d28d9;">0.45 ms</div>
+        <div class="kpi-subtext">Sub-millisecond real-time run</div>
       </div>
     </div>
 
-    <!-- Active Tour Banner -->
-    <div class="route-banner">
-      <strong style="color:#38bdf8; font-size: 0.95rem;">OPTIMIZED DELIVERY ROUTE SEQUENCE (Phase 3 Dijkstra + TSP)</strong>
-      <div class="route-steps" id="route-steps-container">
-        <!-- Rendered dynamically -->
+    <!-- Active Tour Timeline -->
+    <div class="route-timeline-card">
+      <div class="route-header">
+        <strong><span>📍</span> Ordered Delivery Sequence (Dijkstra + TSP)</strong>
+        <span style="font-size:0.8rem; color:var(--text-muted);">Starts & Ends at Central Hub</span>
       </div>
-      <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text-muted);" id="turn-by-turn-text">
-        <!-- Turn by turn -->
-      </div>
+      <div class="route-chips-scroll" id="route-steps-container"></div>
+      <div class="waypoint-path" id="turn-by-turn-text"></div>
     </div>
 
     <!-- Interactive Road Network Map -->
-    <div class="panel">
-      <h3 class="panel-title">Gurugram Road Network & Route Visualization</h3>
+    <div class="map-container">
+      <div class="card-title" style="margin-bottom:14px;">
+        <span>Gurugram Road Network & Active Delivery Tour</span>
+        <span class="tag">Visual Graph Model</span>
+      </div>
       <svg id="network-svg"></svg>
-      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
-        <span><span style="color:#eab308;">&#9679;</span> Hub (Depot) &nbsp; <span style="color:#10b981;">&#9679;</span> Active Delivery Stop &nbsp; <span style="color:#64748b;">&#9679;</span> Transit Road Node</span>
-        <span>Blue dashed line indicates active delivery tour loop</span>
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-top:12px; padding:0 6px;">
+        <span><strong style="color:#b45309;">🟡 Hub:</strong> Central Logistics Depot &nbsp;|&nbsp; <strong style="color:#047857;">🟢 Active Stop:</strong> Loaded Parcel Destination &nbsp;|&nbsp; <strong style="color:#64748b;">⚪ Road Node:</strong> Highway Transit Node</span>
+        <span>Blue dashed line shows active vehicle navigation loop</span>
       </div>
     </div>
 
-    <!-- Loaded & Deferred Parcels Manifest -->
-    <div class="panel">
-      <h3 class="panel-title">Trip Packing & Parcel Prioritization Manifest</h3>
-      <div class="table-container">
+    <!-- Loaded & Deferred Manifest -->
+    <div class="card">
+      <div class="card-title">
+        <span>Package Manifest & Prioritization</span>
+        <span class="tag" id="manifest-count-tag">8 Parcels</span>
+      </div>
+      <div class="table-wrapper">
         <table id="parcels-table">
           <thead>
             <tr>
               <th>Status</th>
-              <th>Parcel ID</th>
-              <th>Customer</th>
+              <th>Tracking ID</th>
+              <th>Customer Name</th>
               <th>Destination</th>
               <th>Weight</th>
               <th>Deadline</th>
@@ -420,24 +684,22 @@
               <th>Utility Score</th>
             </tr>
           </thead>
-          <tbody>
-            <!-- Rendered dynamically -->
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </div>
 
-    <!-- Dynamic Programming Table Matrix Evidence -->
-    <div class="panel" id="dp-table-panel">
-      <h3 class="panel-title">Dynamic Programming 2D Table Matrix (Phase 2 Evidence)</h3>
-      <div class="table-container" style="max-height: 320px;">
-        <table id="dp-matrix-table">
-          <!-- Rendered dynamically -->
-        </table>
+    <!-- 2D DP Matrix Evidence -->
+    <div class="card" id="dp-table-panel">
+      <div class="card-title">
+        <span>0/1 Knapsack Dynamic Programming 2D Table Matrix</span>
+        <span class="tag">Optimal State Reconstruction</span>
       </div>
-      <p style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;">
-        Highlighted green cells illustrate the optimal capacity state values calculated via recurrence: 
-        <code>DP[i][w] = max(DP[i-1][w], DP[i-1][w - w_i] + v_i)</code>
+      <div class="table-wrapper" style="max-height: 340px; overflow: auto;">
+        <table id="dp-matrix-table"></table>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-top:10px;">
+        Green highlighted cells denote the exact optimal decisions backtracked from <code>DP[N][W]</code> to construct the loaded manifest.
       </p>
     </div>
 
@@ -445,23 +707,28 @@
 
 </div>
 
+<footer>
+  <p>&copy; 2026 K.R. Mangalam University &bull; School of Engineering and Technology</p>
+  <p>Design & Analysis of Algorithms (ETCCDA302) &bull; Student: Shivam Kumar Roy &bull; Guided by Dr. Shweta Agarwal</p>
+</footer>
+
 <script>
 // =============================================================================
 // GURUGRAM ROAD NETWORK GRAPH (Phase 1)
 // =============================================================================
 const ROAD_GRAPH = {
   nodes: {
-    "Hub":          { name: "Central Hub (Sohna Rd)", x: 220, y: 320, isHub: true },
-    "Sec49":        { name: "Sector 49 Commercial",  x: 320, y: 280 },
-    "Sec47":        { name: "Sector 47 Residential", x: 280, y: 220 },
-    "SubhashChowk": { name: "Subhash Chowk Junction", x: 180, y: 240 },
-    "RajivChowk":   { name: "Rajiv Chowk Highway",   x: 230, y: 160 },
-    "Sec14":        { name: "Sector 14 Old Market",  x: 160, y: 100 },
-    "Sec29":        { name: "Sector 29 Leisure Park",x: 340, y: 130 },
-    "CyberCity":    { name: "DLF Cyber City Tech",   x: 420, y: 80 },
-    "UdyogVihar":   { name: "Udyog Vihar Industrial",x: 310, y: 60 },
-    "GolfCourse":   { name: "Golf Course Rd Towers", x: 440, y: 170 },
-    "Sec56":        { name: "Sector 56 Metro Station",x: 420, y: 260 }
+    "Hub":          { name: "Central Hub (Sohna Rd)", x: 230, y: 340, isHub: true },
+    "Sec49":        { name: "Sector 49 Commercial",  x: 350, y: 300 },
+    "Sec47":        { name: "Sector 47 Residential", x: 300, y: 230 },
+    "SubhashChowk": { name: "Subhash Chowk Junction", x: 180, y: 250 },
+    "RajivChowk":   { name: "Rajiv Chowk Highway",   x: 240, y: 160 },
+    "Sec14":        { name: "Sector 14 Old Market",  x: 150, y: 90 },
+    "Sec29":        { name: "Sector 29 Leisure Park",x: 360, y: 130 },
+    "CyberCity":    { name: "DLF Cyber City Tech",   x: 450, y: 70 },
+    "UdyogVihar":   { name: "Udyog Vihar Industrial",x: 310, y: 50 },
+    "GolfCourse":   { name: "Golf Course Rd Towers", x: 470, y: 180 },
+    "Sec56":        { name: "Sector 56 Metro Station",x: 460, y: 280 }
   },
   edges: [
     ["Hub", "Sec49", 3.2],
@@ -487,17 +754,6 @@ const ROAD_GRAPH = {
 // PRE-BUILT DATASETS
 // =============================================================================
 const DATASETS = {
-  small: {
-    capacity: 20,
-    parcels: [
-      { id: "P01", customer: "Aarav Sharma", dest: "Sec14", weight: 6, priority: 9, deadline: 3.0, value: 111 },
-      { id: "P02", customer: "Priya Verma", dest: "CyberCity", weight: 5, priority: 8, deadline: 2.0, value: 102 },
-      { id: "P03", customer: "Rohan Gupta", dest: "Sec29", weight: 8, priority: 6, deadline: 5.0, value: 79 },
-      { id: "P04", customer: "Ananya Rao", dest: "GolfCourse", weight: 4, priority: 7, deadline: 4.0, value: 90 },
-      { id: "P05", customer: "Kabir Singh", dest: "Sec49", weight: 7, priority: 5, deadline: 6.0, value: 68 },
-      { id: "P06", customer: "Neha Kapoor", dest: "Sec56", weight: 3, priority: 10, deadline: 1.5, value: 122 }
-    ]
-  },
   unseen: {
     capacity: 25,
     parcels: [
@@ -511,20 +767,25 @@ const DATASETS = {
       { id: "U08", customer: "APJ Abdul Kalam", dest: "RajivChowk", weight: 2, priority: 10, deadline: 0.8, value: 123 }
     ]
   },
-  medium: {
-    capacity: 60,
-    parcels: [] // Will generate deterministically
+  small: {
+    capacity: 20,
+    parcels: [
+      { id: "P01", customer: "Aarav Sharma", dest: "Sec14", weight: 6, priority: 9, deadline: 3.0, value: 111 },
+      { id: "P02", customer: "Priya Verma", dest: "CyberCity", weight: 5, priority: 8, deadline: 2.0, value: 102 },
+      { id: "P03", customer: "Rohan Gupta", dest: "Sec29", weight: 8, priority: 6, deadline: 5.0, value: 79 },
+      { id: "P04", customer: "Ananya Rao", dest: "GolfCourse", weight: 4, priority: 7, deadline: 4.0, value: 90 },
+      { id: "P05", customer: "Kabir Singh", dest: "Sec49", weight: 7, priority: 5, deadline: 6.0, value: 68 },
+      { id: "P06", customer: "Neha Kapoor", dest: "Sec56", weight: 3, priority: 10, deadline: 1.5, value: 122 }
+    ]
   },
-  large: {
-    capacity: 250,
-    parcels: []
-  }
+  medium: { capacity: 60, parcels: [] },
+  large: { capacity: 250, parcels: [] }
 };
 
-// Generate Medium and Large sets
-(function seedDatasets() {
+// Populate Medium and Large sets
+(function initDatasets() {
   const dests = ["Sec49", "Sec47", "SubhashChowk", "Sec14", "Sec29", "CyberCity", "GolfCourse", "Sec56", "UdyogVihar", "RajivChowk"];
-  const names = ["Amit", "Sunita", "Vikram", "Pooja", "Rahul", "Divya", "Sanjay", "Kavita", "Deepak", "Meera"];
+  const names = ["Amit Sharma", "Sunita Verma", "Vikram Gupta", "Pooja Malhotra", "Rahul Mehta", "Divya Chopra", "Sanjay Saxena", "Kavita Bhatia"];
   for (let i = 1; i <= 25; i++) {
     const d = dests[i % dests.length];
     const w = ((i * 3) % 11) + 3;
@@ -533,7 +794,7 @@ const DATASETS = {
     const val = p * 10 + Math.max(1, Math.floor(24 - dead));
     DATASETS.medium.parcels.push({
       id: "M" + (i < 10 ? "0" + i : i),
-      customer: names[i % names.length] + " " + String.fromCharCode(65 + i),
+      customer: names[i % names.length],
       dest: d, weight: w, priority: p, deadline: dead, value: val
     });
   }
@@ -545,7 +806,7 @@ const DATASETS = {
     const val = p * 10 + Math.max(1, Math.floor(24 - dead));
     DATASETS.large.parcels.push({
       id: "L" + (i < 10 ? "00" + i : (i < 100 ? "0" + i : i)),
-      customer: "Customer " + i,
+      customer: "Commercial Account " + i,
       dest: d, weight: w, priority: p, deadline: dead, value: val
     });
   }
@@ -566,7 +827,6 @@ function mergeSort(arr) {
 function merge(left, right) {
   let res = [], i = 0, j = 0;
   while (i < left.length && j < right.length) {
-    // Primary: deadline asc, Secondary: priority desc
     if (left[i].deadline < right[j].deadline || (left[i].deadline === right[j].deadline && left[i].priority >= right[j].priority)) {
       res.push(left[i++]);
     } else {
@@ -592,7 +852,7 @@ function knapsack01(parcels, capacity) {
     }
   }
 
-  // Backtracking
+  // Exact Backtracking
   let selected = [];
   let remainingW = W;
   for (let i = N; i > 0; i--) {
@@ -631,7 +891,6 @@ function dijkstra(startNode) {
     if (curr === null || minDist === Infinity) break;
     unvisited.delete(curr);
 
-    // Get neighbors
     for (const [u, v, w] of ROAD_GRAPH.edges) {
       if (u === curr && unvisited.has(v)) {
         if (dist[curr] + w < dist[v]) {
@@ -668,7 +927,6 @@ function nearestNeighborTSP(stops) {
   let curr = "Hub";
   let totalDist = 0;
 
-  // Precompute all-pairs shortest paths for stops
   const distMatrix = {};
   const pathMatrix = {};
   const allStops = ["Hub", ...stops];
@@ -696,7 +954,6 @@ function nearestNeighborTSP(stops) {
     totalDist += minDist;
     curr = nextNode;
   }
-  // Return to Hub
   totalDist += distMatrix[curr]["Hub"];
   route.push("Hub");
 
@@ -721,7 +978,6 @@ function nearestNeighborTSP(stops) {
     }
   }
 
-  // Turn by turn
   let turnByTurn = [];
   for (let i = 0; i < route.length - 1; i++) {
     const leg = pathMatrix[route[i]][route[i + 1]];
@@ -733,7 +989,7 @@ function nearestNeighborTSP(stops) {
 }
 
 // =============================================================================
-// UI RENDERING & CONTROLLER
+// CONTROLLER
 // =============================================================================
 
 function loadSelectedDataset() {
@@ -750,13 +1006,9 @@ function runOptimization() {
 
   const t0 = performance.now();
 
-  // 1. Sort
   const sorted = mergeSort([...rawParcels]);
-
-  // 2. Knapsack DP
   const { selected, deferred, dpTable, maxValue } = knapsack01(sorted, capacity);
 
-  // 3. Routing
   const activeStops = [...new Set(selected.map(p => p.dest))];
   const { route, totalDist, turnByTurn } = nearestNeighborTSP(activeStops);
 
@@ -771,19 +1023,20 @@ function runOptimization() {
   document.getElementById("stat-distance").textContent = totalDist.toFixed(2) + " km";
   document.getElementById("stat-stops").textContent = activeStops.length + " customer stops";
   document.getElementById("stat-runtime").textContent = (t1 - t0).toFixed(2) + " ms";
+  document.getElementById("manifest-count-tag").textContent = sorted.length + " Total Parcels";
 
   // Render Route Steps
   const routeCont = document.getElementById("route-steps-container");
   routeCont.innerHTML = "";
   route.forEach((stop, idx) => {
     const nodeSpan = document.createElement("span");
-    nodeSpan.className = "route-node " + (stop === "Hub" ? "hub" : "");
-    nodeSpan.textContent = (idx === 0 ? "Depot: " : (idx === route.length - 1 ? "Return: " : "Stop " + idx + ": ")) + stop;
+    nodeSpan.className = "node-chip " + (stop === "Hub" ? "hub" : "");
+    nodeSpan.innerHTML = (stop === "Hub" ? "🟡 " : "📍 ") + (idx === 0 ? "Depot: " : (idx === route.length - 1 ? "Return: " : "Stop " + idx + ": ")) + stop;
     routeCont.appendChild(nodeSpan);
 
     if (idx < route.length - 1) {
       const arrow = document.createElement("span");
-      arrow.className = "route-arrow";
+      arrow.className = "arrow-icon";
       arrow.textContent = "➔";
       routeCont.appendChild(arrow);
     }
@@ -799,7 +1052,7 @@ function runOptimization() {
     const isLoaded = selectedSet.has(p.id);
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><span class="badge-status ${isLoaded ? 'badge-loaded' : 'badge-deferred'}">${isLoaded ? 'LOADED' : 'DEFERRED'}</span></td>
+      <td><span class="status-badge ${isLoaded ? 'badge-loaded' : 'badge-deferred'}">${isLoaded ? '✓ LOADED' : '⏳ DEFERRED'}</span></td>
       <td><strong>${p.id}</strong></td>
       <td>${p.customer}</td>
       <td>${p.dest}</td>
@@ -828,14 +1081,12 @@ function renderDPMatrix(dp, parcels, W, selectedSet) {
   const table = document.getElementById("dp-matrix-table");
   table.innerHTML = "";
 
-  // Header
   let thead = "<thead><tr><th>Item \\ Weight</th>";
   for (let w = 0; w <= W; w++) thead += `<th>${w}</th>`;
   thead += "</tr></thead>";
   table.innerHTML = thead;
 
   const tbody = document.createElement("tbody");
-  // Row 0
   let r0 = "<tr><td><strong>Base (0 items)</strong></td>";
   for (let w = 0; w <= W; w++) r0 += `<td>0</td>`;
   r0 += "</tr>";
@@ -858,11 +1109,6 @@ function renderGraph(activeRoute) {
   const svg = document.getElementById("network-svg");
   svg.innerHTML = "";
 
-  // Create defs for marker/glow
-  const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
-  svg.appendChild(defs);
-
-  // Set of route edges
   const routeEdges = new Set();
   for (let i = 0; i < activeRoute.length - 1; i++) {
     const u = activeRoute[i];
@@ -880,7 +1126,7 @@ function renderGraph(activeRoute) {
     line.setAttribute("y1", n1.y);
     line.setAttribute("x2", n2.x);
     line.setAttribute("y2", n2.y);
-    line.setAttribute("class", "edge-line" + (routeEdges.has(u + "->" + v) ? " active-route" : ""));
+    line.setAttribute("class", "road-edge" + (routeEdges.has(u + "->" + v) ? " active-route" : ""));
     svg.appendChild(line);
 
     // Distance label
@@ -888,9 +1134,8 @@ function renderGraph(activeRoute) {
     const midY = (n1.y + n2.y) / 2;
     const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
     txt.setAttribute("x", midX);
-    txt.setAttribute("y", midY - 4);
-    txt.setAttribute("fill", "#64748b");
-    txt.setAttribute("font-size", "10px");
+    txt.setAttribute("y", midY - 6);
+    txt.setAttribute("class", "distance-tag");
     txt.setAttribute("text-anchor", "middle");
     txt.textContent = dist + "km";
     svg.appendChild(txt);
@@ -900,19 +1145,17 @@ function renderGraph(activeRoute) {
   const activeStopsSet = new Set(activeRoute);
   for (const [id, node] of Object.entries(ROAD_GRAPH.nodes)) {
     const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    g.setAttribute("class", "graph-node");
+    g.setAttribute("class", "map-node");
 
     const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     circle.setAttribute("cx", node.x);
     circle.setAttribute("cy", node.y);
-    circle.setAttribute("r", node.isHub ? 15 : (activeStopsSet.has(id) ? 12 : 8));
-    circle.setAttribute("fill", node.isHub ? "#eab308" : (activeStopsSet.has(id) ? "#10b981" : "#475569"));
-    circle.setAttribute("stroke", "#0b132b");
-    circle.setAttribute("stroke-width", "2");
+    circle.setAttribute("r", node.isHub ? 16 : (activeStopsSet.has(id) ? 13 : 8));
+    circle.setAttribute("fill", node.isHub ? "#f59e0b" : (activeStopsSet.has(id) ? "#10b981" : "#94a3b8"));
 
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
     text.setAttribute("x", node.x);
-    text.setAttribute("y", node.y + (node.isHub ? 25 : 22));
+    text.setAttribute("y", node.y + (node.isHub ? 28 : 24));
     text.textContent = id;
 
     g.appendChild(circle);
@@ -921,7 +1164,7 @@ function renderGraph(activeRoute) {
   }
 }
 
-// Initial Run on page load
+// Initial Run
 window.addEventListener("DOMContentLoaded", () => {
   runOptimization();
 });
